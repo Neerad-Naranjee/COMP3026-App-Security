@@ -57,7 +57,29 @@ public class RegisterServlet extends HttpServlet {
 		if (name == null || !name.matches("[a-zA-Z]+")) {
 			response.getWriter().println("Name should have alphabets only");
 		}
-
+		
+		if (zip == null || !zip.matches("\\d+")) {
+		    response.getWriter().println("ZIP must be numeric only");
+		    return;
+		}
+		
+		if (language == null || language.length == 0) {
+		    response.getWriter().println("One language selected");
+		    return;
+		}
+		
+	    System.out.println("UserID: " + userID);
+	    System.out.println("Password: " + password);
+	    System.out.println("Name: " + name);
+	    System.out.println("Address: " + address);
+	    System.out.println("Country: " + country);
+	    System.out.println("ZIP: " + zip);
+	    System.out.println("Email: " + email);
+	    System.out.println("Sex: " + sex);
+	    System.out.print("Language: ");
+	    for(String lang : language) System.out.print(lang + " ");
+	    System.out.println();
+	    System.out.println("About: " + about);
 
 		RegisterForm rf = new RegisterForm();
 		rf.setUserID(userID);
@@ -70,11 +92,7 @@ public class RegisterServlet extends HttpServlet {
 		rf.setSex(sex);
 		rf.setLanguage(language);
 		rf.setAbout(about);
-
-		// Debug output
-		System.out.println("UserID: " + userID);
-		System.out.println("Email: " + email);
-		System.out.println("Sex: " + sex);
 	}
+	
 
 }
