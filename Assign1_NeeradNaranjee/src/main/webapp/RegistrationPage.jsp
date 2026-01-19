@@ -50,13 +50,13 @@
 				<tr>
 					<td>Sex</td>
 					<td><input type="radio" name="Sex" value="Male" required />Male
-						<input type="radio" name="Sex" value="Female" required />Female</td>
+						<input type="radio" name="Sex" value="Female" />Female</td>
 				</tr>
 				<tr>
 					<td>Language</td>
 					<td><input type="checkbox" name="Language" value="English"
 						required /> English <input type="checkbox" name="Language"
-						value="Non-English" required /> Non-English</td>
+						value="Non-English" /> Non-English</td>
 				</tr>
 				<tr>
 					<td>About</td>
