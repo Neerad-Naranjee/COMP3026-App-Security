@@ -45,6 +45,19 @@ public class RegisterServlet extends HttpServlet {
 		String sex = request.getParameter("Sex");
 		String[] language = request.getParameterValues("Language");
 		String about = request.getParameter("About");
+		
+		if (userID == null || userID.length() < 5 || userID.length() > 12) {
+			response.getWriter().println("ID must be between 5 and 12 characters");
+		}
+		
+		if (password == null || password.length() < 7 || password.length() > 12) {
+			response.getWriter().println("Password must be between 7 and 12 characters");
+		}
+		
+		if (name == null || !name.matches("[a-zA-Z]+")) {
+			response.getWriter().println("Name should have alphabets only");
+		}
+
 
 		RegisterForm rf = new RegisterForm();
 		rf.setUserID(userID);
